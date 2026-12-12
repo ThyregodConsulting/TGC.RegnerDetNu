@@ -192,7 +192,7 @@ jobs:
         docker buildx imagetools create \
           $TAGS \
           ${{ env.sccr_registry }}/${{ env.image_name }}:${{ needs.tag_commit.outputs.version }}-arm64 \
-          ${{ env.sccr_registry }}/${{ env.image_name }}:${{ needs.tag_commit.outputs.version }}-amd64 
+          ${{ env.sccr_registry }}/${{ env.image_name }}:${{ needs.tag_commit.outputs.version }}-amd64
 
   create_web_api_manifest_job:
     needs: [tag_commit, build_web_api_arm_job, build_web_api_amd_job]
