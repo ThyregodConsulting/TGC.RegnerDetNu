@@ -47,7 +47,7 @@ jobs:
       - name: Checkout ArgoCD repo
         uses: actions/checkout@v4
         with:
-          repository: aatrisgn/TGC.ArgoCD
+          repository: ThyregodConsulting/TGC.ArgoCD
           token: ${{ secrets.ARGOCD_REPO_WRITE_TOKEN }}
           path: argocd
 
@@ -55,10 +55,10 @@ jobs:
         uses: azure/setup-helm@v3
 
       - name: Install Terraform CLI
-        uses: aatrisgn/TGC.Templates/actions/install_terraform@main
+        uses: ThyregodConsulting/TGC.Templates/actions/install_terraform@main
       
       - name: Install Scaleway CLI
-        uses: aatrisgn/TGC.Templates/actions/install_scaleway@main
+        uses: ThyregodConsulting/TGC.Templates/actions/install_scaleway@main
 
       - name: Resolve image tag
         id: resolve_tag
@@ -130,7 +130,7 @@ jobs:
       - name: Checkout ArgoCD repo
         uses: actions/checkout@v4
         with:
-          repository: aatrisgn/TGC.ArgoCD
+          repository: ThyregodConsulting/TGC.ArgoCD
           token: ${{ secrets.ARGOCD_REPO_WRITE_TOKEN }}
           path: argocd
 
@@ -138,10 +138,10 @@ jobs:
         uses: azure/setup-helm@v3
 
       - name: Install Terraform CLI
-        uses: aatrisgn/TGC.Templates/actions/install_terraform@main
+        uses: ThyregodConsulting/TGC.Templates/actions/install_terraform@main
       
       - name: Install Scaleway CLI
-        uses: aatrisgn/TGC.Templates/actions/install_scaleway@main
+        uses: ThyregodConsulting/TGC.Templates/actions/install_scaleway@main
 
       - name: Resolve image tags
         id: resolve_tag

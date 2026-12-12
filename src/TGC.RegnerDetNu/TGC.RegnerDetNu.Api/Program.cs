@@ -28,6 +28,13 @@ app.UseHttpsRedirection();
 
 app.MapControllers();
 
+app.MapGet("/version", () => Results.Ok(new
+{
+	version = Environment.GetEnvironmentVariable("APP_VERSION") ?? "local",
+	commit = Environment.GetEnvironmentVariable("GIT_SHA") ?? "local",
+	buildTime = Environment.GetEnvironmentVariable("BUILD_TIME") ?? "unknown"
+})).ExcludeFromDescription();
+
 app.MapOpenApi();
 
 app.Run();

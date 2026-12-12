@@ -1,5 +1,5 @@
 module "deployment_files" {
-  source = "git::https://github.com/aatrisgn/TGC.templates.git//terraform//modules//deployment_file?ref=main"
+  source = "git::https://github.com/ThyregodConsulting/TGC.templates.git//terraform//modules//deployment_file?ref=main"
   
   for_each = { for val in local.deployment_files : val => val }
 

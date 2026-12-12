@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   call-build:
-    uses: aatrisgn/TGC.Templates/.github/workflows/wfc_deploy_terraform_scaleway.yml@main
+    uses: ThyregodConsulting/TGC.Templates/.github/workflows/wfc_deploy_terraform_scaleway.yml@main
     with:
       working_directory: ./terraform/infrastructure
       state_key: "regnerdetnu.prd"

@@ -60,6 +60,9 @@ jobs:
     - name: Build and publish webapp ARM to SCR
       run: |
         docker buildx build . \
+          --build-arg APP_VERSION=${{ needs.tag_commit.outputs.version }} \
+          --build-arg GIT_SHA=${{ github.event.pull_request.head.sha || github.sha }} \
+          --build-arg BUILD_TIME=$(date -u +%Y-%m-%dT%H:%M:%SZ) \
           --platform linux/arm64 \
           --tag ${{ env.sccr_registry }}/${{ env.image_name }}:${{ needs.tag_commit.outputs.version }}-arm64 \
           --push
@@ -90,6 +93,9 @@ jobs:
     - name: Build and publish webapp AMD to SCR
       run: |
         docker buildx build . \
+          --build-arg APP_VERSION=${{ needs.tag_commit.outputs.version }} \
+          --build-arg GIT_SHA=${{ github.event.pull_request.head.sha || github.sha }} \
+          --build-arg BUILD_TIME=$(date -u +%Y-%m-%dT%H:%M:%SZ) \
           --platform linux/amd64 \
           --tag ${{ env.sccr_registry }}/${{ env.image_name }}:${{ needs.tag_commit.outputs.version }}-amd64 \
           --push
@@ -120,6 +126,9 @@ jobs:
     - name: Build and publish API ARM to SCR
       run: |
         docker buildx build . \
+          --build-arg APP_VERSION=${{ needs.tag_commit.outputs.version }} \
+          --build-arg GIT_SHA=${{ github.event.pull_request.head.sha || github.sha }} \
+          --build-arg BUILD_TIME=$(date -u +%Y-%m-%dT%H:%M:%SZ) \
           --platform linux/arm64 \
           --tag ${{ env.sccr_registry }}/${{ env.image_name }}:${{ needs.tag_commit.outputs.version }}-arm64 \
           --push
@@ -150,6 +159,9 @@ jobs:
     - name: Build and publish API AMD to SCR
       run: |
         docker buildx build . \
+          --build-arg APP_VERSION=${{ needs.tag_commit.outputs.version }} \
+          --build-arg GIT_SHA=${{ github.event.pull_request.head.sha || github.sha }} \
+          --build-arg BUILD_TIME=$(date -u +%Y-%m-%dT%H:%M:%SZ) \
           --platform linux/amd64 \
           --tag ${{ env.sccr_registry }}/${{ env.image_name }}:${{ needs.tag_commit.outputs.version }}-amd64 \
           --push

@@ -23,6 +23,12 @@ ARG BUILD_CONFIGURATION=Release
 RUN dotnet publish "TGC.RegnerDetNu.Api/TGC.RegnerDetNu.Api.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false -p:buildAngularClient=false
 
 FROM base AS final
+ARG APP_VERSION=local
+ARG GIT_SHA=local
+ARG BUILD_TIME=unknown
+ENV APP_VERSION=$APP_VERSION \
+    GIT_SHA=$GIT_SHA \
+    BUILD_TIME=$BUILD_TIME
 WORKDIR /app
 COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "TGC.RegnerDetNu.Api.dll"]
