@@ -216,7 +216,7 @@ jobs:
         if [ "${{ github.ref }}" = "refs/heads/main" ]; then
           TAGS="$TAGS --tag ${{ env.sccr_registry }}/${{ env.image_name }}:latest"
         fi
-        docker buildx imagetools create \  
+        docker buildx imagetools create \
           $TAGS \
           ${{ env.sccr_registry }}/${{ env.image_name }}:${{ needs.tag_commit.outputs.version }}-arm64 \
           ${{ env.sccr_registry }}/${{ env.image_name }}:${{ needs.tag_commit.outputs.version }}-amd64
