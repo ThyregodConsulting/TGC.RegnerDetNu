@@ -15,3 +15,4 @@ section:nth-of-type(3) h2 { --c: #8a5cf6; }
 section:nth-of-type(4) h2 { --c: #ffc931; }
 .intro { font-size: 1.1rem; }
 li { margin-bottom: 0.4rem; }
+h3 { margin: 1.2rem 0 0.3rem; font-size: 1rem; color: #0a6fcf; }
