@@ -1,19 +1,34 @@
-<main class="container">
-    <div class="image-wrapper">
-        <img src="../../assets/regnerdetnu-banner.png" alt="RegnerDet.nu – din guide til real-time vejr og nedbør"/>
+<section class="hero">
+  <div class="card" [attr.data-weather]="weatherType()">
+    <div class="mascot" aria-hidden="true">
+      @switch (weatherType()) {
+        @case ('rain') { <span class="icon wobble">☔</span> }
+        @case ('not rain') { <span class="icon bounce">😎</span> }
+        @default { <span class="icon wobble">🌦️</span> }
+      }
     </div>
-    <div class="px-4 py-5 text-center">
-        <h1 class="display-5 fw-bold">Regner det nu?</h1>
-        <div class="col-lg-6 mx-auto">
-            <p class="lead mb-4">Måske – har du overvejet at kigge ud af vinduet?</p>
-            <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
-                <button type="button" class="btn btn-light btn-outline-primary btn-lg px-4 gap-3" (click)="getCurrentRainingSituation()" aria-label="Tjek om det regner på din nuværende placering">Spørg!</button>
-            </div>
-            <p [ngStyle]="{'color': weatherType() === 'rain' ? 'red' : weatherType() === '' ? 'yellow' : 'green'}"
-               id="Raining_answer_text" class="lg-12" aria-live="polite">{{ isItRainingText() }}</p>
-            @if (showEstimatedArea()) {
-                <p id="estimatedAreaText">(Vurderet placering: {{ estimatedArea() }})</p>
-            }
-        </div>
-    </div>
-</main>
+
+    <h1>{{ headline() }}</h1>
+    <p class="lead">
+      @if (weatherType() === '') {
+        Tryk på knappen, så fortæller vi dig, om du skal have regnjakke og gummistøvler på.
+      }
+    </p>
+
+    <button type="button" class="ask" (click)="getCurrentRainingSituation()" [disabled]="loading()"
+            aria-label="Tjek om det regner på din nuværende placering">
+      {{ loading() ? 'Kigger op...' : 'Spørg vejrmanden!' }}
+    </button>
+
+    <p id="Raining_answer_text" class="answer" [attr.data-weather]="weatherType()" aria-live="polite">{{ isItRainingText() }}</p>
+    @if (showEstimatedArea()) {
+      <p id="estimatedAreaText" class="area">📍 Vurderet placering: {{ estimatedArea() }}</p>
+    }
+  </div>
+
+  <ul class="tiles">
+    <li class="tile"><span class="emoji" aria-hidden="true">📍</span><h2>Din placering</h2><p>Vi bruger din position til at finde vejret lige der, hvor du står.</p></li>
+    <li class="tile"><span class="emoji" aria-hidden="true">⚡</span><h2>Svar på sekunder</h2><p>Ét klart svar: regner det, eller regner det ikke?</p></li>
+    <li class="tile"><span class="emoji" aria-hidden="true">🌍</span><h2>Åbne vejrdata</h2><p>Baseret på data fra OpenWeather, opdateret løbende.</p></li>
+  </ul>
+</section>

@@ -1,0 +1,18 @@
+.doc {
+  max-width: 50rem;
+  margin-inline: auto;
+  padding: 2rem 2rem 2.5rem;
+  background: #fff;
+  border-radius: 12px;
+  border-top: 6px solid #1b86e0;
+  box-shadow: 0 2px 12px rgb(5 30 70 / 0.15);
+}
+.eyebrow { margin: 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0a6fcf; }
+h1 { margin: 0.25rem 0 1rem; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.15; color: #0a3d8f; }
+h2 { margin: 2rem 0 0.5rem; font-size: 1.2rem; color: #0a3d8f; padding-left: 0.7rem; border-left: 5px solid var(--c, #ff8a3d); }
+section:nth-of-type(2) h2 { --c: #1fb58f; }
+section:nth-of-type(3) h2 { --c: #8a5cf6; }
+section:nth-of-type(4) h2 { --c: #ffc931; }
+.intro { font-size: 1.1rem; }
+li { margin-bottom: 0.4rem; }
+h3 { margin: 1.2rem 0 0.3rem; font-size: 1rem; color: #0a6fcf; }

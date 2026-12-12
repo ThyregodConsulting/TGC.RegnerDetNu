@@ -1,42 +1,59 @@
-<header>
-  <nav class="navbar navbar-expand-lg ">
-    <a class="navbar-brand" href="/">RegnerDet.nu (?)</a>
-    <button class="navbar-toggler navbar-toggler-right" type="button" (click)="isNavbarCollapsed = !isNavbarCollapsed" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-  </button>
+<div class="shell" [attr.data-weather]="theme.condition()">
+  <app-sky [attr.data-weather]="theme.condition()" />
 
-  <div [ngbCollapse]="isNavbarCollapsed" class="navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 ">
-        <li class="nav-item ">
-          <a class="nav-link active" routerLink="/" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="collapseMenu()">Forside</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/mission" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="collapseMenu()">Mission</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/om-os" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="collapseMenu()">Om os</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/karriere" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="collapseMenu()">Karriere</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/kontakt" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="collapseMenu()">Kontakt</a>
-        </li>
-      </ul>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="RegnerDet.nu – til forsiden">
+        <img src="assets/regnerdetnu-logo.png" alt="" width="40" height="40" />
+        <span>RegnerDet<span class="brand-dot">.nu</span></span>
+      </a>
+
+      <button type="button" class="menu-toggle" (click)="toggleMenu()"
+              [attr.aria-expanded]="menuOpen()" aria-controls="main-nav" aria-label="Menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" [class.open]="menuOpen()" aria-label="Hovedmenu">
+        @for (item of navItems; track item.path) {
+          <a [routerLink]="item.path" routerLinkActive="active" (click)="closeMenu()">{{ item.label }}</a>
+        }
+      </nav>
     </div>
-  </nav>
-</header>
+  </header>
 
-<content>
-  <div class="container-fluid content-wrapper">
-    <router-outlet></router-outlet>
-  </div>
-</content>
+  <main class="content">
+    <router-outlet />
+  </main>
 
-<div class="container-fluid footer-container ">
-  <footer class="d-flex flex-wrap justify-content-between align-items-center py-3">
-    <div class="col-md-12 d-flex align-items-center">
-      <span class="text-muted">© 2022 RegnerDet.Nu - Delivering impactful change through weather reports</span>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" routerLink="/">
+          <img src="assets/regnerdetnu-logo.png" alt="" width="40" height="40" />
+          <span>RegnerDet<span class="brand-dot">.nu</span></span>
+        </a>
+        <p>Svarer på ét spørgsmål, så du ikke behøver at gætte: skal regnjakken på?</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Sidemenu">
+        <h2>Sider</h2>
+        <ul>
+          <li><a routerLink="/">Er det regnvejr?</a></li>
+          @for (item of navItems; track item.path) {
+            <li><a [routerLink]="item.path">{{ item.label }}</a></li>
+          }
+        </ul>
+      </nav>
+
+      <div class="footer-links">
+        <h2>Data</h2>
+        <ul>
+          <li><a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeather</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <small>© {{ year }} RegnerDet.nu · Lavet med ☂️ i Danmark</small>
     </div>
   </footer>
 </div>

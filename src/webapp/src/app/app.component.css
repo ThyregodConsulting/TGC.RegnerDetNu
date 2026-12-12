@@ -1,55 +1,165 @@
-.container-fluid, nav{
-    background-color: whitesmoke;
-    box-shadow: 0px 0px 25px 0px rgba(0,0,0,0.75);
-    -webkit-box-shadow: 0px 0px 25px 0px rgba(0,0,0,0.75);
-    -moz-box-shadow: 0px 0px 25px 0px rgba(0,0,0,0.75);
+:host { display: block; }
+
+.shell {
+  --sky-top: #2f8fe8;
+  --sky-bottom: #cfeaff;
+  --ink: #17324d;
+  --accent: #ff8a3d;
+  --sun: #ffc931;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
+  transition: background 0.8s ease;
+  overflow-x: clip;
 }
 
-nav {
-    padding: 1vh;
-    box-shadow: 0px 0px 15px 0px rgba(0,0,0,0.75);
-    -webkit-box-shadow: 0px 0px 15px 0px rgba(0,0,0,0.75);
-    -moz-box-shadow: 0px 0px 15px 0px rgba(0,0,0,0.75);
+.shell[data-weather='rain'] {
+  --sky-top: #3b4f6e;
+  --sky-bottom: #8fa5c0;
 }
 
-.footer-container{
-    background-color: rgb(29, 29, 29);
-    color:whitesmoke;
-    box-shadow: 0px 0px 0px 0px rgba(0,0,0,0.75);
-    -webkit-box-shadow: 0px 0px 0px 0px rgba(0,0,0,0.75);
-    -moz-box-shadow: 0px 0px 0px 0px rgba(0,0,0,0.75);
+.shell[data-weather='unknown'] {
+  --sky-top: #8fb8e8;
+  --sky-bottom: #eef3fb;
 }
 
-nav{
-    background-color: rgb(54, 132, 177);
+/* ---------- Header (flat, DMI-inspired) ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: linear-gradient(90deg, #0a3d8f, #1275d8 60%, #12a4c9);
+  color: #fff;
+  box-shadow: 0 2px 8px rgb(5 30 70 / 0.25);
 }
 
-nav div ul li a, nav a {
-    color:white;
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 0 1.25rem;
+  min-height: 4rem;
 }
 
-@media only screen and (min-width: 1600px) {
-    .background-image{
-        background: rgba(233, 233, 233, 0.6) url(../assets/regnerdetnu-logo.png) center no-repeat ;
-        -o-background-size:60% auto;
-        -webkit-background-size:60% auto;
-        -moz-background-size:60% auto;
-        background-size:60% auto;
-    }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #fff;
+  text-decoration: none;
+}
+.brand img { border-radius: 6px; background: #fff; padding: 2px; }
+.brand-dot { color: var(--sun); }
+
+.main-nav { display: flex; align-self: stretch; }
+
+.main-nav a {
+  display: flex;
+  align-items: center;
+  padding: 0 1.1rem;
+  border-bottom: 4px solid transparent;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.main-nav a:hover { background: rgb(255 255 255 / 0.14); }
+.main-nav a.active { border-bottom-color: var(--sun); background: rgb(255 255 255 / 0.1); }
+.main-nav a:focus-visible,
+.brand:focus-visible,
+.menu-toggle:focus-visible,
+.footer-links a:focus-visible { outline: 3px solid var(--sun); outline-offset: -3px; }
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0.65rem;
+  border: 0;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.15);
+  cursor: pointer;
+}
+.bar { width: 22px; height: 2px; background: #fff; }
+
+@media (max-width: 40rem) {
+  .menu-toggle { display: flex; }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: #0a3d8f;
+    box-shadow: 0 8px 12px rgb(5 30 70 / 0.25);
+  }
+  .main-nav a { padding: 0.9rem 1.25rem; border-bottom: 1px solid rgb(255 255 255 / 0.15); }
+  .main-nav.open { display: flex; }
 }
 
-@media only screen and (max-width: 1600px) and (min-width: 1100px) {
-    .background-image{
-        background: rgba(233, 233, 233, 0.6) url(../assets/regnerdetnu-logo.png) center no-repeat ;
-        -o-background-size:80% auto;
-        -webkit-background-size:80% auto;
-        -moz-background-size:80% auto;
-        background-size:80% auto;
-    }
+/* ---------- Content ---------- */
+.content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 2rem 1.25rem 3rem;
 }
 
+/* ---------- Footer ---------- */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  background: #0b2a55;
+  color: #e8f1fa;
+  border-top: 0;
+}
 
-.content-wrapper{
-    min-height: 90vh;
-    opacity: 1;
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2rem;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 2.5rem 1.25rem 1.5rem;
+}
+
+.site-footer .brand { color: #fff; }
+.footer-brand p { max-width: 28ch; margin: 0.75rem 0 0; opacity: 0.8; }
+
+.footer-links h2 {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sun);
+}
+.footer-links ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+.footer-links a { color: #e8f1fa; text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.site-footer .footer-links a:focus-visible,
+.site-footer .brand:focus-visible { outline-color: #fff; }
+
+.footer-bottom {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 1rem 1.25rem 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+  opacity: 0.75;
+}
+
+@media (max-width: 40rem) {
+  .footer-inner { grid-template-columns: 1fr; }
 }

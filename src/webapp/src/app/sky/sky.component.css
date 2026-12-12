@@ -1,0 +1,84 @@
+:host { display: contents; }
+
+/* ---------- Animated sky ---------- */
+.sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.sun {
+  position: absolute;
+  top: 12vh;
+  right: 10vw;
+  width: 110px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffd23f;
+  box-shadow: 0 0 0 14px rgb(255 210 63 / 0.3), 0 0 0 32px rgb(255 210 63 / 0.15);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  animation: sun-pulse 4s ease-in-out infinite;
+}
+
+:host([data-weather='dry']) .sun,
+:host([data-weather='unknown']) .sun { opacity: 1; }
+
+.cloud {
+  position: absolute;
+  width: 180px;
+  height: 56px;
+  border-radius: 56px;
+  background: #fff;
+  opacity: 0.9;
+  animation: drift 60s linear infinite;
+}
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+.cloud::before { width: 80px; height: 80px; top: -38px; left: 24px; }
+.cloud::after { width: 60px; height: 60px; top: -26px; left: 86px; }
+
+.cloud-1 { top: 14vh; left: -220px; }
+.cloud-2 { top: 30vh; left: -220px; animation-duration: 90s; animation-delay: -35s; transform: scale(0.7); }
+.cloud-3 { top: 8vh; left: -220px; animation-duration: 75s; animation-delay: -60s; transform: scale(1.2); }
+
+:host([data-weather='rain']) .cloud { background: #5a6a80; opacity: 1; }
+
+.rain {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+:host([data-weather='rain']) .rain { opacity: 1; }
+
+.drop {
+  position: absolute;
+  top: -40px;
+  left: calc(var(--i) * 5.5%);
+  width: 3px;
+  height: 26px;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, transparent, #bfe3ff);
+  animation: fall calc(0.7s + var(--i) * 0.04s) linear infinite;
+  animation-delay: calc(var(--i) * -0.17s);
+}
+
+@keyframes drift { to { translate: calc(100vw + 440px) 0; } }
+@keyframes fall { to { translate: -20px 110vh; } }
+@keyframes sun-pulse { 50% { scale: 1.06; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .drop, .sun { animation: none; }
+  .cloud-1 { left: 10vw; }
+  .cloud-2 { left: 55vw; }
+  .cloud-3 { left: 30vw; }
+  .drop { top: calc(var(--i) * 5vh); }
+}
