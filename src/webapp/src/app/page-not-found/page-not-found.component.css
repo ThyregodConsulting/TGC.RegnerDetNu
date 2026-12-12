@@ -1,0 +1,21 @@
+.not-found {
+  max-width: 34rem;
+  margin: 2rem auto;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: #fff;
+  border: 3px solid #17324d;
+  border-radius: 2rem;
+  box-shadow: 0 8px 0 #17324d;
+}
+a {
+  display: inline-block;
+  padding: 0.6rem 1.5rem;
+  font-weight: 800;
+  color: #17324d;
+  background: #ff8a3d;
+  border: 3px solid #17324d;
+  border-radius: 999px;
+  text-decoration: none;
+}
+a:focus-visible { outline: 3px solid #17324d; outline-offset: 3px; }

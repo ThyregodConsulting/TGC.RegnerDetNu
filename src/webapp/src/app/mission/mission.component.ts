@@ -12,8 +12,8 @@ export class MissionComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.setPageMeta(
-      'Vores Mission',
-      'Læs om RegnerDet.nu\'s mission – kampen mod naturen, for klimaet og for et bedre samfund. Vi er dedikerede til at gøre verden til et bedre sted, ét vejr-check ad gangen.',
+      'Mission og formål',
+      'RegnerDet.nu er Danmarks officielle institut for nedbørsovervågning. Læs om vores mission, formål og kerneopgaver.',
       '/mission'
     );
   }

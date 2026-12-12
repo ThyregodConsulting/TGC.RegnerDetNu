@@ -1,40 +1,46 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-import { BrowserModule } from '@angular/platform-browser';
-import { NavigationEnd, Router, RouterModule } from '@angular/router';
-import { NgbCollapseModule, NgbModule, NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
-import { Subject } from 'rxjs/internal/Subject';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { SkyComponent } from './sky/sky.component';
+import { WeatherThemeService } from './Services/WeatherTheme.service';
+
+interface NavItem {
+  label: string;
+  path: string;
+}
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css'],
-  imports: [RouterModule, NgbCollapseModule],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, SkyComponent],
   standalone: true
 })
 export class AppComponent implements OnInit {
-  private router = inject(Router);
-  title = 'RegnerDet.nu';
-  isNavbarCollapsed = true;
-  private readonly _destroying$ = new Subject<void>();
+  private readonly router = inject(Router);
+  protected readonly theme = inject(WeatherThemeService);
 
-  collapseMenu():void{
-    this.isNavbarCollapsed = true;
+  title = 'RegnerDet.nu';
+  protected readonly year = new Date().getFullYear();
+  protected readonly menuOpen = signal(false);
+
+  /** Add future pages here; the header adapts automatically. */
+  protected readonly navItems: NavItem[] = [
+    { label: 'Mission', path: '/mission' }
+  ];
+
+  protected toggleMenu(): void {
+    this.menuOpen.update(open => !open);
   }
 
-  ngOnInit() {
-    this.router.events.subscribe((evt) => {
-      if (!(evt instanceof NavigationEnd)) {
-        return;
+  protected closeMenu(): void {
+    this.menuOpen.set(false);
+  }
+
+  ngOnInit(): void {
+    this.router.events.subscribe(evt => {
+      if (evt instanceof NavigationEnd) {
+        window.scrollTo(0, 0);
       }
-      window.scrollTo(0, 0);
     });
   }
-
-  ngOnDestroy(): void {
-    this._destroying$.next(undefined);
-    this._destroying$.complete();
-  }
-
 }

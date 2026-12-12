@@ -1,3 +1,4 @@
+import { provideRouter } from "@angular/router";
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MissionComponent } from './mission.component';
@@ -8,7 +9,7 @@ describe('MissionComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ MissionComponent ]
+      imports: [ MissionComponent ], providers: [provideRouter([])]
     })
     .compileComponents();
 

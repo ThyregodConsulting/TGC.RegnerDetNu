@@ -1,0 +1,14 @@
+.doc {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem 2.5rem;
+  background: #fff;
+  border: 3px solid #17324d;
+  border-radius: 2rem;
+  box-shadow: 0 8px 0 #17324d;
+}
+.eyebrow { margin: 0; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #c2560a; }
+h1 { margin: 0.25rem 0 1rem; font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.15; }
+h2 { margin: 2rem 0 0.5rem; font-size: 1.25rem; padding-bottom: 0.25rem; border-bottom: 3px solid #ff8a3d; }
+.intro { font-size: 1.15rem; }
+li { margin-bottom: 0.4rem; }

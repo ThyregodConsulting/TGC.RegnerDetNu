@@ -1,0 +1,11 @@
+<div class="sky" aria-hidden="true">
+  <span class="sun"></span>
+  <span class="cloud cloud-1"></span>
+  <span class="cloud cloud-2"></span>
+  <span class="cloud cloud-3"></span>
+  <span class="rain">
+    @for (drop of drops; track drop) {
+      <i class="drop" [style.--i]="drop"></i>
+    }
+  </span>
+</div>
